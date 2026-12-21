@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ถึงพี่มิตา 💜</title>
+<style>
+* { box-sizing:border-box; }
+
+body {
+ margin:0;
+ min-height:100vh;
+ overflow:hidden;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ font-family:sans-serif;
+ color:white;
+ background:
+ radial-gradient(circle at 50% 30%,#49245e,#170e29 55%,#080610);
+}
+
+.container {
+ position:relative;
+ z-index:2;
+ width:90%;
+ max-width:450px;
+ padding:35px 25px;
+ text-align:center;
+ border:1px solid #a76bc4;
+ border-radius:25px;
+ background:#160d22dd;
+ box-shadow:0 0 35px #a34bd866;
+}
+
+h1 {
+ color:#e4b5ff;
+ text-shadow:0 0 15px #bc66ff;
+ font-size:32px;
+}
+
+.sun {
+ font-size:55px;
+ animation:spin 12s linear infinite;
+}
+
+@keyframes spin {
+ to { transform:rotate(360deg); }
+}
+
+.message {
+ min-height:110px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ color:#f1d8ff;
+ font-size:21px;
+ line-height:1.8;
+ text-shadow:0 0 10px #bd75ff;
+}
+
+button {
+ border:0;
+ border-radius:30px;
+ padding:14px 28px;
+ background:linear-gradient(90deg,#8239bd,#c16be9);
+ color:white;
+ font-size:17px;
+ cursor:pointer;
+ box-shadow:0 0 20px #ae58e9;
+}
+
+#rain {
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:1;
+}
+
+.fall {
+ position:absolute;
+ top:-50px;
+ animation:fall linear forwards;
+ user-select:none;
+}
+
+@keyframes fall {
+ to {
+  transform:translateY(110vh) rotate(360deg);
+  opacity:0.1;
+ }
+}
+
+.footer {
+ color:#c9a5e4;
+ font-size:13px;
+ margin-top:25px;
+}
+</style>
+</head>
+<body>
+
+<div id="rain"></div>
+
+<div class="container">
+ <div class="sun">🌻</div>
+
+ <h1>ถึงพี่มิตา 💜</h1>
+
+ <div class="message" id="message">
+  คิดถึงพี่มิตานะ 💜
+ </div>
+
+ <button onclick="nextMessage()">
+  มีอะไรอยากบอกอีก 💌
+ </button>
+
+ <div class="footer">
+  ไม่ว่าจะวันไหน ก็ยังคิดถึงพี่เสมอ 🌻
+ </div>
+</div>
+
+<script>
+const messages = [
+ "คิดถึงพี่มิตินะ 💜",
+ "วันนี้พี่มิตาเป็นยังไงบ้าง 🌻",
+ "เดินทางเหนื่อยมั้ยย 💜",
+ "กินอารายรึยังงง",
+ "ไม่ใช่แค่วันนี้แต่ทุกๆวันคิดถึงพี่ตลอดเล๊ยย🌻",
+ "พี่มิตาคือความน่ารักในวันธรรมดาของน้อง💜",
+ "น้องคิดถึงพี่มากกว่าที่พูดออกไปอีกนะ",
+ "ไม่ต้องกลัวหรอกว่าน้องจะคุยกับคนอื่นหรือคุยซ้อนน้องไม่รู้ว่าพี่คิดหรือป่าวแต่น้องขอให้พี่เชื่อใจน้องว่าน้องไม่ทำแบบนั้น"
+];
+
+let index = 0;
+
+function nextMessage() {
+ index = (index + 1) % messages.length;
+ document.getElementById("message").innerText =
+ messages[index];
+}
+
+function createRain() {
+ const item = document.createElement("div");
+ item.className = "fall";
+
+ const emojis = ["💜","💜","💜","🌻","🌻"];
+ item.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+
+ item.style.left = Math.random()*100 + "vw";
+ item.style.fontSize = (17+Math.random()*22)+"px";
+ item.style.animationDuration = (5+Math.random()*7)+"s";
+ item.style.opacity = 0.5+Math.random()*0.5;
+
+ document.getElementById("rain").appendChild(item);
+
+ setTimeout(()=>item.remove(),12000);
+}
+
+setInterval(createRain,250);
+</script>
+
+</body>
+</html>
